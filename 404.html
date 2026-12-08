@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaç Liraydı? · Oda daveti</title>
+<meta name="robots" content="noindex">
+<style>
+  /* oyunun kâğıt paleti */
+  :root { --zemin:#EDE5D5; --kart:#F7F2E6; --murekkep:#1E1B16; --soluk:#7A6E5E; --turuncu:#E0672C; --turuncuD:#A8451C; --dudak:#CFC2A6; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--zemin); color:var(--murekkep);
+         font: 17px/1.45 Georgia, "Times New Roman", serif; display:flex; justify-content:center; padding:32px 20px; }
+  main { width:100%; max-width:420px; text-align:center; }
+  .kunye { font: 700 12px/1 -apple-system, system-ui, sans-serif; letter-spacing:.18em; color:var(--soluk); text-transform:uppercase; }
+  h1 { font: 900 34px/1.1 -apple-system, system-ui, sans-serif; letter-spacing:.02em; margin:8px 0 2px; }
+  .alt { color:var(--soluk); margin:0 0 22px; }
+  .kart { background:var(--kart); border-radius:16px; box-shadow:0 5px 0 var(--dudak); padding:18px 16px 20px; margin-bottom:22px; }
+  .kod { display:flex; gap:8px; justify-content:center; margin:12px 0 6px; }
+  .kod span { width:54px; height:64px; border-radius:12px; background:var(--zemin); box-shadow:0 4px 0 var(--dudak);
+              font: 900 34px/64px -apple-system, system-ui, sans-serif; }
+  a.dugme { display:block; text-decoration:none; color:#fff; background:var(--turuncu); box-shadow:0 5px 0 var(--turuncuD);
+            border-radius:14px; padding:16px; font: 900 18px/1 -apple-system, system-ui, sans-serif; letter-spacing:.08em; margin:10px 0 16px; }
+  a.dugme.ikinci { background:var(--kart); color:var(--murekkep); box-shadow:0 5px 0 var(--dudak); }
+  ol { text-align:left; padding-left:22px; margin:0; color:var(--murekkep); }
+  li { margin:6px 0; }
+  .not { color:var(--soluk); font-size:14px; }
+  .gizli { display:none; }
+</style>
+</head>
+<body>
+<main id="bulunamadi" class="gizli">
+  <h1>404</h1>
+  <p class="alt">Sayfa bulunamadı. <a href="/">Ana sayfa</a></p>
+</main>
+<main id="oda">
+  <div class="kunye">Oda daveti</div>
+  <h1>KAÇ LİRAYDI?</h1>
+  <p class="alt">Arkadaşın seni odasına çağırıyor.</p>
+
+  <div id="davet" class="kart">
+    <div class="kunye">Oda kodu</div>
+    <div class="kod" id="kod"></div>
+    <a class="dugme" id="ac" href="#">UYGULAMADA AÇ</a>
+    <ol>
+      <li>Uygulama yüklü değilse önce App Store'dan indir.</li>
+      <li>Uygulamada <b>Oda</b> sekmesinde <b>KODA KATIL</b>'a bas.</li>
+      <li>Yukarıdaki kodu gir.</li>
+    </ol>
+  </div>
+
+  <div id="yok" class="kart gizli">
+    <p>Bu bağlantıda oda kodu yok. Arkadaşından kodu iste, uygulamada <b>KODA KATIL</b>'a bas.</p>
+  </div>
+
+  <a class="dugme ikinci" id="magaza" href="#">APP STORE</a>
+  <p class="not" id="magazaNot">Odalar şimdilik yalnız iPhone'da (Game Center).</p>
+</main>
+<script>
+  // App Store sayfası belli olunca buraya yazılır (örn. https://apps.apple.com/tr/app/id1234567890)
+  var MAGAZA = "";
+  if (!/^\/oda(\/|$)/.test(location.pathname)) {
+    // bu 404 sayfası bütün siteye ait: oda dışı adreslerde düz "bulunamadı"
+    document.getElementById("oda").classList.add("gizli");
+    document.getElementById("bulunamadi").classList.remove("gizli");
+    document.title = "Sayfa bulunamadı";
+  }
+  var m = location.pathname.match(/\/oda\/(\d{5})\/?$/);
+  if (m) {
+    var kod = m[1];
+    document.getElementById("kod").innerHTML = kod.split("").map(function (c) { return "<span>" + c + "</span>"; }).join("");
+    document.getElementById("ac").href = "kacliraydi://oda/" + kod;
+    document.title = "Kaç Liraydı? · Oda " + kod;
+  } else {
+    document.getElementById("davet").classList.add("gizli");
+    document.getElementById("yok").classList.remove("gizli");
+  }
+  var mg = document.getElementById("magaza");
+  if (MAGAZA) mg.href = MAGAZA; else { mg.classList.add("gizli"); document.getElementById("magazaNot").textContent = "Kaç Liraydı? yakında App Store'da."; }
+</script>
+</body>
+</html>
