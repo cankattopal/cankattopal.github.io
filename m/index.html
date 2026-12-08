@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solo Test: Levels — Challenge</title>
+<meta name="description" content="A friend challenged you to a Solo Test: Levels board. Play the same board and beat their score.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../stil.css">
+<style>
+  .skor{font:700 clamp(40px,10vw,56px)/1 system-ui, -apple-system, sans-serif; color:var(--accent); margin:10px 0 4px}
+  .card .links{margin-top:18px}
+  .not{font:13px system-ui, -apple-system, sans-serif; color:var(--faint); margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="dil" id="dil" href="#">Türkçe</a>
+  <div class="mark"><span>SOLO TEST: LEVELS</span></div>
+
+  <div id="en">
+    <h1 id="en-baslik">A friend challenges you!</h1>
+    <p class="sub">They finished this board and want to see if you can do better. Play the same board in Solo Test: Levels; the higher ST score wins.</p>
+    <div class="card" id="en-kart">
+      <h3>Score to beat</h3>
+      <div class="skor" id="en-skor"></div>
+      <div class="links">
+        <a class="btn main" id="en-ac" href="#">Open in the game</a>
+        <a class="btn" data-magaza="ios" href="https://apps.apple.com/app/id6822358917">Get it on the App Store</a>
+        <a class="btn" data-magaza="android" href="https://play.google.com/store/apps/details?id=com.cankattopal.solotest">Get it on Google Play</a>
+      </div>
+      <p class="not">Don't have the game yet? Install it, then come back and tap this link again to open the challenge.</p>
+    </div>
+    <p class="sub" id="en-hata" hidden>This challenge link is broken or incomplete. Ask your friend to send it again.</p>
+  </div>
+
+  <div id="tr" hidden>
+    <h1 id="tr-baslik">Bir arkadaşın sana meydan okuyor!</h1>
+    <p class="sub">Bu tahtayı bitirdi ve senin daha iyisini yapıp yapamayacağını merak ediyor. Solo Test: Levels'ta aynı tahtayı oyna; ST puanı yüksek olan kazanır.</p>
+    <div class="card" id="tr-kart">
+      <h3>Geçmen gereken skor</h3>
+      <div class="skor" id="tr-skor"></div>
+      <div class="links">
+        <a class="btn main" id="tr-ac" href="#">Oyunda aç</a>
+        <a class="btn" data-magaza="ios" href="https://apps.apple.com/app/id6822358917">App Store'dan indir</a>
+        <a class="btn" data-magaza="android" href="https://play.google.com/store/apps/details?id=com.cankattopal.solotest">Google Play'den indir</a>
+      </div>
+      <p class="not">Oyun yüklü değil mi? Yükle, sonra buraya dönüp bağlantıya yeniden dokun: meydan okuma oyunda açılır.</p>
+    </div>
+    <p class="sub" id="tr-hata" hidden>Bu meydan okuma bağlantısı bozuk ya da eksik. Arkadaşından yeniden göndermesini iste.</p>
+  </div>
+
+  <footer><a href="../">Alperen Cankat Topal</a> · Solo Test: Levels · <a href="../privacy.html">Privacy</a></footer>
+</div>
+<script>
+(function(){
+  var q = location.search.replace(/^\?/, '');
+  var p = {};
+  q.split('&').forEach(function(kv){ if(!kv) return; var i=kv.indexOf('='); var k=i<0?kv:kv.slice(0,i); var v=i<0?'':kv.slice(i+1);
+    try { p[k] = decodeURIComponent(v.replace(/\+/g,' ')); } catch(e) { p[k] = ''; } });
+  // oyun asıl doğrulamayı (sağlama) yapar; sayfa yalnız biçime bakar
+  var gecerli = p.v === '1' && /^\d{1,10}$/.test(p.t||'') && /^\d{1,7}$/.test(p.s||'') && /^[0-9a-f]{8}$/.test(p.k||'');
+  var ad = (p.a || '').slice(0, 16);
+  var skor = gecerli ? Number(p.s).toLocaleString() + ' ST' : '';
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var oyun = android
+    ? 'intent://m?' + q + '#Intent;scheme=solotest;package=com.cankattopal.solotest;S.browser_fallback_url=' +
+      encodeURIComponent('https://play.google.com/store/apps/details?id=com.cankattopal.solotest') + ';end'
+    : 'solotest://m?' + q;
+  ['en','tr'].forEach(function(l){
+    document.getElementById(l+'-skor').textContent = skor;
+    if (ad) document.getElementById(l+'-baslik').textContent = l === 'tr' ? ad + ' sana meydan okuyor!' : ad + ' challenges you!';
+    document.getElementById(l+'-ac').href = oyun;
+    if (!gecerli) { document.getElementById(l+'-kart').hidden = true; document.getElementById(l+'-hata').hidden = false; }
+  });
+  // telefonda yalnız o telefonun mağazası; masaüstünde ikisi de
+  document.querySelectorAll('[data-magaza]').forEach(function(a){
+    var m = a.getAttribute('data-magaza');
+    if ((android && m === 'ios') || (ios && m === 'android')) a.hidden = true;
+  });
+  if (!android && !ios) { document.getElementById('en-ac').hidden = true; document.getElementById('tr-ac').hidden = true; }
+
+  var en=document.getElementById('en'), tr=document.getElementById('tr'), b=document.getElementById('dil');
+  function ayarla(l){ var t=l==='tr'; en.hidden=t; tr.hidden=!t; b.textContent=t?'English':'Türkçe'; b.lang=t?'en':'tr'; document.documentElement.lang=l; }   // büyük harf: "ENGLİSH" olmasın
+  ayarla((navigator.language||'').toLowerCase().indexOf('tr')===0 ? 'tr' : 'en');
+  b.addEventListener('click', function(e){ e.preventDefault(); ayarla(tr.hidden ? 'tr' : 'en'); });
+})();
+</script>
+</body>
+</html>
