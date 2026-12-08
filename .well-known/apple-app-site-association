@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["XT26FZ74ZH.com.cankattopal.kacliraydi"],
+        "components": [{ "/": "/oda/*", "comment": "oda davet bağlantısı: /oda/12345" }]
+      }
+    ]
+  }
+}
