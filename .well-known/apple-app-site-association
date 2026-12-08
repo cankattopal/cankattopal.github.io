@@ -1,9 +1,19 @@
 {
   "applinks": {
+    "apps": [],
     "details": [
       {
         "appIDs": ["XT26FZ74ZH.com.cankattopal.kacliraydi"],
         "components": [{ "/": "/oda/*", "comment": "oda davet bağlantısı: /oda/12345" }]
+      },
+      {
+        "appIDs": ["XT26FZ74ZH.com.cankattopal.solotest"],
+        "appID": "XT26FZ74ZH.com.cankattopal.solotest",
+        "paths": ["/m", "/m/*"],
+        "components": [
+          { "/": "/m", "comment": "Meydan oku" },
+          { "/": "/m/*", "comment": "Meydan oku" }
+        ]
       }
     ]
   }
